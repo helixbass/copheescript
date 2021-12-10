@@ -349,7 +349,7 @@ exports.Block = class Block extends Base
       @expressions = rest
     fragments = @compileWithDeclarations o
     return fragments if o.bare
-    [].concat prelude, @makeCode("<?php defined('SYSPATH') or die('No direct script access.');\n"), fragments
+    [].concat prelude, @makeCode("<?php \n"), fragments
 
   # Compile the expressions body for the contents of a function, with
   # declarations of all inner variables pushed up to the top.
