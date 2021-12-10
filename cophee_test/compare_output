@@ -619,6 +619,14 @@ compare "phpdoc block comment",
    */
   """
 
+compare "single line comment",
+  '''
+  # Great test
+  ''',
+  """
+  // Great test
+  """
+
 compare "triple regex",
   '''
   ///

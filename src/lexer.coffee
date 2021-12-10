@@ -234,7 +234,7 @@ exports.Lexer = class Lexer
 
   # Matches and consumes comments.
   commentToken: ->
-    return 0 unless match = @chunk.match COMMENT
+    return 0 unless match = @chunk.match COMMENT_BLOCK
     [comment, here] = match
     if here
       if match = HERECOMMENT_ILLEGAL.exec comment
@@ -823,7 +823,9 @@ OPERATOR   = /// ^ (
 
 WHITESPACE = /^[^\n\S]+/
 
-COMMENT    = /^###([^#][\s\S]*?)(?:###[^\n\S]*|###$)|^(?:\s*#(?!##[^#]).*)+/
+COMMENT_BLOCK    = /^###([^#][\s\S]*?)(?:###[^\n\S]*|###$)|^(?:\s*#(?!##[^#]).*)+/
+
+HEREGEX_COMMENT = /(\s+)(#(?!{).*)/gm
 
 CODE       = /^[-=]>/
 
